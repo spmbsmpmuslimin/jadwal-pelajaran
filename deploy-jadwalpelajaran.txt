@@ -1,0 +1,26 @@
+@echo off
+echo ========================================
+echo DEPLOY TO PRODUCTION
+echo ========================================
+echo.
+cd "D:\Aplikasi Produksi\Aplikasi Jadwal Pelajaran-Versi 1"
+echo [1/3] Adding changes...
+git add .
+echo.
+echo [2/3] Committing...
+git commit -m "update: %date% %time%"
+if errorlevel 1 (
+    echo.
+    echo No changes to commit
+    pause
+    exit /b
+)
+echo.
+echo [3/3] Pushing to main...
+git push origin main
+echo.
+echo ========================================
+echo DONE! Vercel deploying to production
+echo Check: https://vercel.com/dashboard
+echo ========================================
+pause
